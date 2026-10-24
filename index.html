@@ -47,7 +47,7 @@ input[type=range]:disabled { opacity: 0.3; cursor: not-allowed; }
 .anno .ay { font-size: 0.7rem; color: #666; }
 .anno .av { font-size: 1.05rem; font-weight: bold; }
 .br { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.5rem; font-size: 0.8rem; }
-.bl { width: 130px; flex-shrink: 0; color: #555; }
+.bl { width: 150px; flex-shrink: 0; color: #555; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .bt { flex: 1; height: 14px; background: #f0ece6; border-radius: 4px; overflow: hidden; }
 .bf { height: 100%; border-radius: 4px; display: flex; align-items: center; padding-left: 6px; }
 .bv { font-size: 0.72rem; color: white; font-weight: bold; }
@@ -86,7 +86,7 @@ input[type=range]:disabled { opacity: 0.3; cursor: not-allowed; }
 
 <script>
 const ETF=[
-  {t:'VWCE',l:'World All-Cap',r:3,c:'#2563eb',ret:{2021:27.3,2022:-12.7,2023:17.9,2024:25.0,2025:8.1,2026:17.2},v:12.7,geo:{USA:59.77,Giappone:5.97,Taiwan:3.29,UK:3.25,Altro:27.72},d:'Esposizione totale al mercato azionario globale. Il cuore di ogni portafoglio passivo.'},
+  {t:'VWCE',l:'Mondo (FTSE All-World)',r:3,c:'#2563eb',ret:{2021:27.3,2022:-12.7,2023:17.9,2024:25.0,2025:8.1,2026:17.2},v:12.7,geo:{USA:59.77,Giappone:5.97,Taiwan:3.29,UK:3.25,Altro:27.72},d:'Esposizione totale al mercato azionario globale. Il cuore di ogni portafoglio passivo.'},
   {t:'CSPX',l:'S&P 500 (USA)',r:3,c:'#1d4ed8',ret:{2021:38.1,2022:-13.0,2023:21.7,2024:33.0,2025:3.7,2026:18.3},v:14.6,geo:{USA:100},d:'Le 500 maggiori società americane. Massima concentrazione sul mercato USA.'},
   {t:'XDEW',l:'S&P 500 Equal Weight',r:3,c:'#3b82f6',ret:{2021:38.7,2022:-6.2,2023:9.5,2024:20.0,2025:-2.2,2026:19.5},v:14.3,geo:{USA:100},d:'S&P 500 con peso uguale per ogni titolo. Riduce il dominio dei Magnificent Seven.'},
   {t:'CNDX',l:'Nasdaq 100',r:5,c:'#7c3aed',ret:{2021:36.6,2022:-28.3,2023:49.2,2024:33.7,2025:6.3,2026:20.5},v:20.3,geo:{USA:94.08,UK:1.65,Olanda:1.32,Altro:2.95},d:'Le 100 maggiori società del Nasdaq. Alta volatilità, alto potenziale.'},
@@ -207,7 +207,7 @@ function buildAnalisi(){
   const sdt={green:'#16a34a',orange:'#f97316',red:'#dc2626'};
   const avgOf=e=>FULL.reduce((a,y)=>a+(e.ret[y]||0),0)/FULL.length;
   const maxR=Math.max(...act.map(e=>avgOf(e)));
-  const bars=act.map(e=>{const avg=avgOf(e);const w=Math.max(5,Math.round(avg/maxR*100));return`<div class="br"><span class="bl">${e.t} ${e.l.substring(0,14)}</span><div class="bt"><div class="bf" style="width:${w}%;background:${e.c}"><span class="bv">${avg>=0?'+':''}${avg.toFixed(1)}%/a</span></div></div></div>`;}).join('');
+  const bars=act.map(e=>{const avg=avgOf(e);const w=Math.max(5,Math.round(avg/maxR*100));return`<div class="br"><span class="bl">${e.t} ${e.l}</span><div class="bt"><div class="bf" style="width:${w}%;background:${e.c}"><span class="bv">${avg>=0?'+':''}${avg.toFixed(1)}%/a</span></div></div></div>`;}).join('');
   const anni=pRet.map(d=>`<div class="anno" style="background:${d.r>=0?'#f0fdf4':'#fef2f2'};border:1px solid ${d.r>=0?'#86efac':'#fca5a5'}"><div class="ay">${d.y===2026?YTD_LBL:d.y}</div><div class="av" style="color:${d.r>=0?'#16a34a':'#dc2626'}">${d.r>=0?'+':''}${d.r.toFixed(1)}%</div></div>`).join('');
   const etfLeg=act.map(e=>`<div class="li"><span><span class="ld" style="background:${e.c}"></span>${e.l}</span><span style="font-weight:bold">${(A[e.t]/tot*100).toFixed(1)}%</span></div>`).join('');
   const geoLeg=countries.map((c,i)=>`<div class="li"><span><span class="ld" style="background:${CC[i%CC.length]}"></span>${c.n}</span><span style="font-weight:bold">${c.v.toFixed(1)}%</span></div>`).join('');
