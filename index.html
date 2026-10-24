@@ -63,7 +63,7 @@ input[type=range]:disabled { opacity: 0.3; cursor: not-allowed; }
 <header>
   <div class="sub">Filosofare sui Mercati — Strumenti</div>
   <h1>Costruttore di Portafoglio Azionario ETF</h1>
-  <p>Solo ETF UCITS ad accumulazione · dati storici stimati sugli indici sottostanti</p>
+  <p>Solo ETF UCITS ad accumulazione · rendimenti storici in euro dei singoli ETF</p>
 </header>
 <div class="cappello">
   <strong>Come funziona.</strong> Usa i cursori per assegnare le percentuali agli ETF che vuoi includere.
@@ -86,22 +86,22 @@ input[type=range]:disabled { opacity: 0.3; cursor: not-allowed; }
 
 <script>
 const ETF=[
-  {t:'VWCE',l:'World All-Cap',r:3,c:'#2563eb',ret:{2020:5.7,2021:27.5,2022:-13.0,2023:19.0,2024:24.7,2025:8.4,2026:17.2},v:15.0,geo:{USA:61,Giappone:5,UK:3,Francia:3,Canada:3,Emergenti:12,Altro:13},d:'Esposizione totale al mercato azionario globale. Il cuore di ogni portafoglio passivo.'},
-  {t:'CSPX',l:'S&P 500 (USA)',r:3,c:'#1d4ed8',ret:{2020:7.0,2021:38.8,2022:-12.8,2023:21.5,2024:27.4,2025:2.8,2026:18.3},v:18.7,geo:{USA:100},d:'Le 500 maggiori società americane. Massima concentrazione USA, massima performance storica.'},
-  {t:'XDEW',l:'S&P 500 Equal Weight',r:3,c:'#3b82f6',ret:{2020:-4.9,2021:28.2,2022:-11.2,2023:18.1,2024:13.9,2025:20.8,2026:20.0},v:15.5,geo:{USA:100},d:'S&P 500 con peso uguale per ogni titolo. Riduce il dominio dei Magnificent Seven.'},
-  {t:'CNDX',l:'Nasdaq 100',r:5,c:'#7c3aed',ret:{2020:48.4,2021:27.3,2022:-32.6,2023:53.1,2024:27.1,2025:8.1,2026:23.8},v:31.3,geo:{USA:96,Altro:4},d:'Le 100 maggiori società del Nasdaq. Alta volatilità, alto potenziale.'},
-  {t:'XUSE',l:'World ex-USA',r:3,c:'#0891b2',ret:{2020:1.8,2021:16.9,2022:-10.4,2023:10.1,2024:12.3,2025:11.0,2026:14.9},v:9.8,geo:{Giappone:16,UK:10,Francia:8,Canada:8,Germania:7,Svizzera:7,Altro:44},d:'Mercati sviluppati globali esclusi gli USA.'},
-  {t:'VWCG',l:'Europa (VWCG)',r:3,c:'#0284c7',ret:{2020:1.8,2021:22.7,2022:-12.0,2023:20.2,2024:9.8,2025:19.8,2026:10.2},v:13.5,geo:{UK:23,Francia:15,Svizzera:14,Germania:12,Olanda:8,Danimarca:5,Altro:23},d:'Azionario europeo sviluppato. Vanguard FTSE Developed Europe UCITS ETF Acc.'},
-  {t:'EXCH',l:'Emergenti ex-Cina',r:4,c:'#d97706',ret:{2020:3.8,2021:11.5,2022:-14.2,2023:15.7,2024:10.2,2025:19.2,2026:32.2},v:11.9,geo:{Taiwan:27,India:23,Corea:15,Brasile:6,'Sud Africa':5,Altro:24},d:'Mercati emergenti senza esposizione cinese.'},
-  {t:'ICHN',l:'Cina (ICHN)',r:5,c:'#dc2626',ret:{2020:19.6,2021:-13.5,2022:-14.7,2023:-11.6,2024:29.4,2025:13.8,2026:-14.1},v:19.4,geo:{Cina:100},d:'Esposizione diretta al mercato cinese. Alta volatilità, rischio regolatorio significativo.'},
-  {t:'WSML',l:'Small Cap Globali',r:4,c:'#059669',ret:{2020:11.6,2021:22.1,2022:-8.7,2023:17.1,2024:6.7,2025:5.9,2026:17.4},v:10.7,geo:{USA:57,Giappone:12,UK:6,Canada:5,Australia:4,Altro:16},d:'Piccole capitalizzazioni mondiali. Premio small cap nel lungo periodo.'}
+  {t:'VWCE',l:'World All-Cap',r:3,c:'#2563eb',ret:{2021:27.3,2022:-12.7,2023:17.9,2024:25.0,2025:8.1,2026:17.2},v:12.7,geo:{USA:59.77,Giappone:5.97,Taiwan:3.29,UK:3.25,Altro:27.72},d:'Esposizione totale al mercato azionario globale. Il cuore di ogni portafoglio passivo.'},
+  {t:'CSPX',l:'S&P 500 (USA)',r:3,c:'#1d4ed8',ret:{2021:38.1,2022:-13.0,2023:21.7,2024:33.0,2025:3.7,2026:18.3},v:14.6,geo:{USA:100},d:'Le 500 maggiori società americane. Massima concentrazione sul mercato USA.'},
+  {t:'XDEW',l:'S&P 500 Equal Weight',r:3,c:'#3b82f6',ret:{2021:38.7,2022:-6.2,2023:9.5,2024:20.0,2025:-2.2,2026:19.5},v:14.3,geo:{USA:100},d:'S&P 500 con peso uguale per ogni titolo. Riduce il dominio dei Magnificent Seven.'},
+  {t:'CNDX',l:'Nasdaq 100',r:5,c:'#7c3aed',ret:{2021:36.6,2022:-28.3,2023:49.2,2024:33.7,2025:6.3,2026:20.5},v:20.3,geo:{USA:94.08,UK:1.65,Olanda:1.32,Altro:2.95},d:'Le 100 maggiori società del Nasdaq. Alta volatilità, alto potenziale.'},
+  {t:'XUSE',l:'World ex-USA',r:3,c:'#0891b2',ret:{2021:22.0,2022:-9.0,2023:13.8,2024:11.4,2025:16.4,2026:14.8},v:13.1,geo:{Giappone:20.57,Canada:12.15,UK:12.07,Svizzera:8.67,Altro:46.54},d:'Mercati sviluppati globali esclusi gli USA. ETF quotato da marzo 2024: per il 2021–2024 si usa l\'indice MSCI World ex USA.'},
+  {t:'VWCG',l:'Europa (VWCG)',r:3,c:'#0284c7',ret:{2021:25.2,2022:-10.0,2023:16.5,2024:9.4,2025:19.9,2026:10.5},v:12.6,geo:{UK:21.22,Svizzera:14.84,Germania:13.26,Francia:13.07,Altro:37.61},d:'Azionario europeo sviluppato. Vanguard FTSE Developed Europe UCITS ETF Acc.'},
+  {t:'EXCH',l:'Emergenti ex-Cina',r:4,c:'#d97706',ret:{2021:19.2,2022:-13.9,2023:15.7,2024:10.6,2025:18.9,2026:32.7},v:18.1,geo:{Taiwan:34.60,Corea:26.01,India:14.28,Brasile:4.76,Altro:20.35},d:'Mercati emergenti senza esposizione cinese. ETF quotato da aprile 2021: per il 2021 si usa l\'indice MSCI EM ex China.'},
+  {t:'ICHN',l:'Cina (ICHN)',r:5,c:'#dc2626',ret:{2021:-16.1,2022:-17.0,2023:-14.4,2024:27.1,2025:15.4,2026:-14.8},v:25.0,geo:{Cina:100},d:'Esposizione diretta al mercato cinese. Alta volatilità, rischio regolatorio significativo.'},
+  {t:'WSML',l:'Small Cap Globali',r:4,c:'#059669',ret:{2021:24.6,2022:-13.3,2023:12.1,2024:15.1,2025:5.7,2026:17.6},v:15.7,geo:{USA:59.05,Giappone:12.37,Canada:4.40,UK:4.38,Altro:19.80},d:'Piccole capitalizzazioni mondiali. Il premio small cap è un\'ipotesi accademica: negli ultimi anni non si è visto.'}
 ];
 const RC=['','#22c55e','#84cc16','#f59e0b','#f97316','#ef4444'];
 const RL=['','Molto basso','Basso','Moderato','Elevato','Molto elevato'];
-const YEARS=[2020,2021,2022,2023,2024,2025,2026];
-const FULL=[2020,2021,2022,2023,2024,2025];
+const YEARS=[2021,2022,2023,2024,2025,2026];
+const FULL=[2021,2022,2023,2024,2025];
 const YTD_LBL='2026 YTD';
-const YTD_DATA='23/10/2026';
+const YTD_DATA='21-22/10/2026';
 const CC=['#2563eb','#7c3aed','#0891b2','#d97706','#dc2626','#059669','#db2777','#6366f1','#0d9488','#92400e'];
 let A={};ETF.forEach(e=>A[e.t]=0);
 
@@ -194,14 +194,14 @@ function buildAnalisi(){
   const avgV=act.reduce((a,e)=>a+(A[e.t]/tot)*e.v,0);
   const avgR=Math.round(act.reduce((a,e)=>a+(A[e.t]/tot)*e.r,0));
   const pRet=YEARS.map(y=>{let r=0;act.forEach(e=>r+=(A[e.t]/tot)*(e.ret[y]||0));return{y,r:parseFloat(r.toFixed(2))};});
-  let val=10000;const gr=[{y:'2019',v:10000}];
+  let val=10000;const gr=[{y:'inizio 21',v:10000}];
   YEARS.forEach(y=>{let r=0;act.forEach(e=>r+=(A[e.t]/tot)*(e.ret[y]||0));val=val*(1+r/100);gr.push({y:y===2026?'ott 26':String(y),v:Math.round(val)});});
   const fin=gr[gr.length-1].v, pct=((fin-10000)/10000*100).toFixed(1);
   const cm={};act.forEach(e=>{const w=A[e.t]/tot;Object.entries(e.geo).forEach(([c,p])=>{cm[c]=(cm[c]||0)+w*p;});});
   const countries=Object.entries(cm).map(([n,v])=>({n,v:parseFloat(v.toFixed(1))})).sort((a,b)=>b.v-a.v);
   const usaW=['CSPX','XDEW','CNDX'].reduce((a,t)=>a+(A[t]||0),0)/tot;
   const sl=usaW>0.7?'red':usaW>0.5?'orange':'green';
-  const smsg={red:'Oltre il 70% in azionario USA — correlazione molto elevata.',orange:'Oltre il 50% in azionario USA — correlazione alta.',green:'Buona diversificazione geografica.'};
+  const smsg={red:'Oltre il 70% in ETF solo USA — concentrazione molto elevata.',orange:'Oltre il 50% in ETF solo USA — concentrazione alta.',green:'Buona diversificazione geografica.'};
   const sbg={green:'#f0fdf4',orange:'#fff7ed',red:'#fef2f2'};
   const sbd={green:'#86efac',orange:'#fed7aa',red:'#fca5a5'};
   const sdt={green:'#16a34a',orange:'#f97316',red:'#dc2626'};
@@ -215,7 +215,7 @@ function buildAnalisi(){
   el.innerHTML=`
     <div class="sem" style="background:${sbg[sl]};border:1px solid ${sbd[sl]}">
       <div class="sem-dot" style="background:${sdt[sl]}"></div>
-      <strong>Correlazione:</strong>&nbsp;${smsg[sl]}
+      <strong>Concentrazione USA:</strong>&nbsp;${smsg[sl]}
     </div>
     <div class="kpi-grid">
       <div class="kpi"><div class="kpi-val">${avgV.toFixed(1)}%</div><div class="kpi-lbl">Volatilità media annua</div></div>
@@ -223,17 +223,17 @@ function buildAnalisi(){
       <div class="kpi"><div class="kpi-val">${act.length}</div><div class="kpi-lbl">ETF nel portafoglio</div></div>
     </div>
     <div class="card">
-      <h3>📈 Crescita di €10.000 (inizio 2020 – ottobre 2026) &nbsp;<span style="color:${fin>=10000?'#16a34a':'#dc2626'}">€${fin.toLocaleString('it-IT')} · ${pct>=0?'+':''}${pct}%</span></h3>
+      <h3>📈 Crescita di €10.000 (inizio 2021 – ottobre 2026) &nbsp;<span style="color:${fin>=10000?'#16a34a':'#dc2626'}">€${fin.toLocaleString('it-IT')} · ${pct>=0?'+':''}${pct}%</span></h3>
       <canvas id="gc" height="180" style="width:100%"></canvas>
-      <div style="font-size:.7rem;color:#aaa;margin-top:.5rem">Stime sugli indici. Non include TER né fiscalità.</div>
+      <div style="font-size:.7rem;color:#aaa;margin-top:.5rem">Rendimenti degli ETF in euro, già al netto del TER. Non include commissioni di acquisto, spread né fiscalità.</div>
     </div>
     <div class="card"><h3>📅 Rendimento annuale <span style="font-size:.72rem;color:#999;font-weight:normal">(2026: da inizio anno al ${YTD_DATA})</span></h3><div class="anni">${anni}</div></div>
-    <div class="card"><h3>📊 Rendimento medio annuo per ETF (2020–2025, anni interi)</h3>${bars}</div>
+    <div class="card"><h3>📊 Rendimento medio annuo per ETF (2021–2025, media aritmetica)</h3>${bars}</div>
     <div class="charts-grid">
       <div class="card"><h3>Composizione ETF</h3><canvas id="p1" width="200" height="200" style="margin:0 auto;display:block"></canvas><div class="legend">${etfLeg}</div></div>
       <div class="card"><h3>Esposizione geografica</h3><canvas id="p2" width="200" height="200" style="margin:0 auto;display:block"></canvas><div class="legend">${geoLeg}</div></div>
     </div>
-    <div class="footer"><strong>Note.</strong> Rendimenti 2020–2025 da justETF in EUR; 2026 da inizio anno al ${YTD_DATA} (justETF, EUR), anno parziale escluso da medie e volatilità. Volatilità: deviazione standard campionaria sui 6 anni interi. Non includono TER, spread, fiscalità. Scopo esclusivamente educativo — non costituisce consulenza finanziaria (D.Lgs. 58/1998).<br><br><a href="https://www.filosofaresuimercati.eu" target="_blank" style="color:#c9a84c">filosofaresuimercati.eu</a> · Gianni &amp; Claude (Anthropic)</div>
+    <div class="footer"><strong>Note.</strong> Rendimenti annui 2021–2025 e 2026 da inizio anno (al ${YTD_DATA}) da extraETF, in euro, per ciascun ETF. Dove l'ETF non esisteva ancora (XUSE 2021–2024, EXCH 2021) si usa il rendimento netto dell'indice MSCI in dollari (factsheet MSCI) convertito in euro con i cambi BCE di fine anno. Il 2026 è parziale ed è escluso dalle medie. Volatilità: volatilità annualizzata a 5 anni in euro (extraETF); per XUSE, con meno di 5 anni di storia, è una stima. Esposizione geografica: justETF, dati al 31/08/2026. Non includono commissioni, spread, fiscalità. Scopo esclusivamente educativo — non costituisce consulenza finanziaria (D.Lgs. 58/1998).<br><br><a href="https://www.filosofaresuimercati.eu" target="_blank" style="color:#c9a84c">filosofaresuimercati.eu</a> · Gianni &amp; Claude (Anthropic)</div>
   `;
   setTimeout(()=>{drawG(gr);drawP('p1',act.map(e=>({n:e.l,v:A[e.t]/tot*100,c:e.c})));drawP('p2',countries.map((c,i)=>({n:c.n,v:c.v,c:CC[i%CC.length]})));},50);
 }
