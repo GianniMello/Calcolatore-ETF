@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Certificati credit linked Leonteq su SoftBank e Oracle — Filosofare sui Mercati</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: Georgia, serif; background: #fff; color: #1a1a2e; font-size: 15px; line-height: 1.45; }
+.box { max-width: 860px; margin: 0 auto; padding: 0.6rem; }
+.warn { background: #fdecea; border-left: 5px solid #c0392b; padding: 0.7rem 1rem; margin-bottom: 0.8rem; font-size: 0.9rem; }
+.warn strong { color: #c0392b; }
+table { border-collapse: collapse; width: 100%; }
+th, td { padding: 7px 8px; border-bottom: 1px solid #ddd; text-align: left; vertical-align: top; }
+thead th { background: #1b3a5c; color: #fff; font-size: 0.95rem; }
+thead th a { color: #fff; }
+tbody th { font-weight: normal; color: #555; width: 30%; font-size: 0.88rem; }
+tr.key td { font-weight: bold; font-size: 1.05rem; background: #eef4f7; }
+tr.key th { background: #eef4f7; }
+.neg { color: #c0392b; }
+.small { font-size: 0.78rem; color: #666; margin-top: 0.7rem; }
+.stale { color: #c0392b; font-weight: bold; }
+@media (max-width: 520px) { body { font-size: 13.5px; } th, td { padding: 6px 5px; } }
+</style>
+</head>
+<body>
+<div class="box">
+  <div class="warn"><strong>Non per educande.</strong> Prodotti ad alto rischio: in caso di evento di credito sull'entità di riferimento il rimborso può scendere fino a zero. In più c'è il rischio di credito dell'emittente, Leonteq.</div>
+  <table>
+    <thead>
+      <tr><th></th>
+        <th><a href="https://certificati.leonteq.com/isin/CH1571740674" target="_blank" rel="noopener">SoftBank 7,40%</a></th>
+        <th><a href="https://certificati.leonteq.com/isin/CH1525083486" target="_blank" rel="noopener">Oracle 5,00%</a></th></tr>
+    </thead>
+    <tbody>
+      <tr><th>ISIN</th><td>CH1571740674</td><td>CH1525083486</td></tr>
+      <tr><th>Entità di riferimento</th><td>SoftBank Group Corp.</td><td>Oracle Corp.</td></tr>
+      <tr><th>Cedola fissa</th><td>7,40% annuo, trimestrale</td><td>5,00% annuo, trimestrale</td></tr>
+      <tr><th>Scadenza</th><td>12/01/2032<br><small>richiamabile ogni anno da Leonteq</small></td><td>10/01/2031</td></tr>
+      <tr><th>Eventi di credito</th><td>fallimento, mancato pagamento, ristrutturazione</td><td>fallimento, mancato pagamento</td></tr>
+      <tr><th>Rischio KID</th><td>5 su 7</td><td>4 su 7</td></tr>
+      <tr class="key"><th>Prezzo di riferimento EuroTLX</th><td id="p0">…</td><td id="p1">…</td></tr>
+      <tr><th>Rispetto all'emissione (1.000 €)</th><td id="v0">…</td><td id="v1">…</td></tr>
+      <tr class="key"><th>Rendimento lordo a scadenza</th><td id="g0">…</td><td id="g1">…</td></tr>
+      <tr><th>Rendimento netto (26%)</th><td id="n0">…</td><td id="n1">…</td></tr>
+    </tbody>
+  </table>
+  <p class="small" id="foot">Caricamento dei prezzi…</p>
+  <p class="small">Prezzi tel quel (rateo della cedola incluso). I rendimenti sono calcolati in automatico sui flussi previsti, con regolamento a due giorni lavorativi e senza commissioni, e valgono solo se fino a scadenza non si verifica alcun evento di credito. Chi compra in lettera paga in genere circa l'1% sopra il prezzo di riferimento. Chi ha minusvalenze da recuperare può incassare il rendimento lordo, perché i proventi dei certificati sono redditi diversi. Fonte prezzi: Borsa Italiana. Tabella a cura di filosofaresuimercati.eu, a scopo informativo, non è una raccomandazione.</p>
+</div>
+<script>
+var RAW = "https://raw.githubusercontent.com/GianniMello/calcolatore-etf/main/certificati/prices.json";
+function D(y, m, d) { return new Date(Date.UTC(y, m - 1, d)); }
+var CERTS = [
+  { isin: "CH1571740674", flows: [
+    [D(2027,1,12),18.5],[D(2027,4,12),18.5],[D(2027,7,12),18.5],[D(2027,10,12),18.5],
+    [D(2028,1,12),18.5],[D(2028,4,12),18.5],[D(2028,7,12),18.5],[D(2028,10,12),18.5],
+    [D(2029,1,12),18.5],[D(2029,4,12),18.5],[D(2029,7,12),18.5],[D(2029,10,12),18.5],
+    [D(2030,1,14),18.91],[D(2030,4,12),18.09],[D(2030,7,12),18.5],[D(2030,10,14),18.91],
+    [D(2031,1,13),18.29],[D(2031,4,15),18.91],[D(2031,7,14),18.29],[D(2031,10,13),18.29],
+    [D(2032,1,12),18.29]] },
+  { isin: "CH1525083486", flows: (function () {
+    var f = [];
+    for (var y = 2027; y <= 2030; y++) [1,4,7,10].forEach(function (m) { f.push([D(y,m,10),12.5]); });
+    f.push([D(2031,1,10),12.5]); return f; })() }
+];
+function settlement() {
+  var d = new Date(); d = D(d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate());
+  var n = 0;
+  while (n < 2) { d = new Date(d.getTime() + 864e5); var w = d.getUTCDay(); if (w !== 0 && w !== 6) n++; }
+  return d;
+}
+function xirr(fl) {
+  var t0 = fl[0][0].getTime();
+  function npv(r) { return fl.reduce(function (s, f) { return s + f[1] / Math.pow(1 + r, (f[0].getTime() - t0) / 864e5 / 365); }, 0); }
+  var lo = -0.9, hi = 2;
+  for (var i = 0; i < 200; i++) { var m = (lo + hi) / 2; if (npv(m) > 0) lo = m; else hi = m; }
+  return m;
+}
+function yields(c, price) {
+  var s = settlement();
+  var fl = c.flows.filter(function (f) { return f[0] > s; });
+  var last = fl.length - 1;
+  var g = [[s, -price]], n = [[s, -price]];
+  fl.forEach(function (f, i) {
+    g.push([f[0], f[1] + (i === last ? 1000 : 0)]);
+    n.push([f[0], f[1] * 0.74 + (i === last ? 1000 - (1000 - price) * 0.26 : 0)]);
+  });
+  return [xirr(g), xirr(n)];
+}
+function it(x, dec) { return x.toLocaleString("it-IT", { minimumFractionDigits: dec, maximumFractionDigits: dec }); }
+function show(data) {
+  var oldest = null;
+  CERTS.forEach(function (c, i) {
+    var p = data.items[c.isin]; if (!p || !p.ref) return;
+    var y = yields(c, p.ref), v = (p.ref / 1000 - 1) * 100;
+    document.getElementById("p" + i).textContent = it(p.ref, 2) + " €";
+    var ve = document.getElementById("v" + i);
+    ve.textContent = (v > 0 ? "+" : "") + it(v, 1) + "%"; if (v < 0) ve.className = "neg";
+    document.getElementById("g" + i).textContent = it(y[0] * 100, 1) + "%";
+    document.getElementById("n" + i).textContent = it(y[1] * 100, 1) + "%";
+    var t = new Date(p.refFetched); if (!oldest || t < oldest) oldest = t;
+  });
+  var foot = document.getElementById("foot");
+  if (oldest) {
+    var age = (Date.now() - oldest.getTime()) / 864e5;
+    foot.innerHTML = "Prezzi rilevati il " + oldest.toLocaleString("it-IT", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Rome" }) +
+      " (aggiornamento automatico nei giorni di Borsa)." + (age > 4 ? ' <span class="stale">Dato non aggiornato da più giorni: verificare a video.</span>' : "");
+  }
+}
+function load(urls) {
+  if (!urls.length) { document.getElementById("foot").textContent = "Prezzi non disponibili al momento."; return; }
+  fetch(urls[0] + "?t=" + Date.now(), { cache: "no-store" })
+    .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+    .then(show).catch(function () { load(urls.slice(1)); });
+}
+load([RAW, "prices.json"]);
+</script>
+</body>
+</html>
